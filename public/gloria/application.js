@@ -69,7 +69,7 @@ function showStage(next, focusHeading = true) {
     if (stage === index) label.setAttribute("aria-current", "step");
     else label.removeAttribute("aria-current");
   });
-  byId("sheet-number").textContent = stage === 3 ? "Ready to share" : `Page ${stage + 1} of 3`;
+  byId("sheet-number").textContent = stage === 3 ? "Review" : `Page ${stage + 1} of 3`;
   if (focusHeading) {
     const heading = stages[stage].querySelector("h2");
     byId("application").scrollIntoView({ block: "start" });
@@ -379,19 +379,20 @@ form.addEventListener("submit", async (event) => {
     download.hidden = false;
     if (canShare) {
       share.hidden = false;
-      download.classList.replace("primary", "secondary");
-    } else {
-      download.classList.replace("secondary", "primary");
     }
-    sendStatus.textContent = "Your entries stay on this device until you share them.";
+    download.classList.replace("primary", "secondary");
+    sendStatus.textContent = "";
   } catch {
     receiptUrl = "";
     sendStatus.textContent = "The image couldn’t be made on this browser. You can still copy and send your answers.";
   } finally {
     if (previousUrl) URL.revokeObjectURL(previousUrl);
   }
+  byId("delivery-status").textContent = "";
+  byId("deliver").hidden = !receiptFile || !receiptUrl;
+  byId("send-title").nextElementSibling.hidden = !receiptUrl;
+  share.classList.replace("primary", "secondary");
   showStage(3);
-  celebrate();
 });
 
 byId("share").addEventListener("click", async () => {
@@ -420,3 +421,42 @@ byId("copy").addEventListener("click", async () => {
 const preselected = form.querySelector('input[name="role"]:checked');
 if (preselected) chooseRole(preselected.value);
 showStage(0, false);
+
+
+byId("deliver").addEventListener("click", async () => {
+  const button = byId("deliver");
+  const status = byId("delivery-status");
+  if (!receiptFile || button.disabled) return;
+  button.disabled = true;
+  byId("edit").disabled = true;
+  button.textContent = "Sending…";
+  status.textContent = "";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+  try {
+    const response = await fetch("https://agenix-replies-95a32ff.vercel.app/api/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream" },
+      body: receiptFile,
+      signal: controller.signal,
+      credentials: "omit",
+      referrerPolicy: "no-referrer"
+    });
+    if (!response.ok || !(await response.json()).saved) throw new Error("Delivery failed");
+    byId("send-title").textContent = "Application received!";
+    byId("send-title").nextElementSibling.textContent = "The founder has been asked to stop smiling and review your application objectively.";
+    byId("sheet-number").textContent = "Submitted";
+    status.textContent = "Your card was delivered to Samani’s private inbox.";
+    button.hidden = true;
+    byId("edit").hidden = true;
+    byId("send-title").focus();
+    celebrate();
+  } catch {
+    button.disabled = false;
+    byId("edit").disabled = false;
+    button.textContent = "Try sending again";
+    status.textContent = "Delivery couldn’t be confirmed. Retry or send the card in chat.";
+  } finally {
+    clearTimeout(timeout);
+  }
+});

@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://samanimkr.github.io/gloria/application-preview.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ctext y='40' font-size='40'%3E🥔%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css">
-  <script src="./application.js" defer></script>
+  <script src="./application.js?v=2" defer></script>
 </head>
 <body>
   <div class="site">
@@ -140,27 +140,31 @@
               <label for="photo" class="question-label">Staff badge photo <span class="optional">optional</span></label>
               <input type="file" id="photo" accept="image/*" aria-describedby="photo-status">
               <img id="preview-photo" class="photo-thumbnail" alt="Your selected photo" hidden>
-              <p id="photo-status" class="field-note" role="status">Pick an image from your phone, or keep the potato.</p>
+              <p id="photo-status" class="field-note" role="status">Your badge photo will be included in the card you submit. You can also keep the potato.</p>
               <button class="text-button" type="button" id="remove-photo" hidden>Use the potato instead</button>
             </div>
             <label class="question-label" for="founder-question">One question for the founder <span class="optional">optional</span></label>
             <textarea id="founder-question" name="founderQuestion" rows="3" maxlength="400" placeholder="Any final questions about the position, the founder, or the dessert budget?"></textarea>
             <div class="actions split">
               <button class="button secondary back" type="button">← Back</button>
-              <button class="button primary" id="make-application" type="submit">Prepare my application <span aria-hidden="true">✦</span></button>
+              <button class="button primary" id="make-application" type="submit">Review application <span aria-hidden="true">✦</span></button>
             </div>
           </section>
 
           <section class="form-stage receipt" data-stage="3" hidden aria-labelledby="send-title">
             <h2 id="send-title" tabindex="-1">HR is suspiciously keen.</h2>
-            <p class="intro">Your application is ready. Send this card back in chat. If the save button doesn’t work, press and hold the image or take a screenshot.</p>
+            <p class="intro">Review your card. Submitting sends your answers and any photo shown here to Samani’s private inbox.</p>
             <img id="receipt-image" class="receipt-image" hidden alt="Preview of your finished Agenix application card">
+            <div class="actions">
+              <button class="button primary" type="button" id="deliver">Submit application →</button>
+            </div>
+            <p class="field-note" id="delivery-status" role="status"></p>
             <div class="actions send-actions">
-              <button class="button primary" type="button" id="share" hidden>Share application <span aria-hidden="true">↗</span></button>
+              <button class="button primary" type="button" id="share" hidden>Share a copy <span aria-hidden="true">↗</span></button>
               <a class="button primary" id="download" download="agenix-application.png" hidden>Save application image <span aria-hidden="true">↓</span></a>
               <button class="button secondary" type="button" id="copy">Copy answers</button>
             </div>
-            <p class="field-note" id="send-status" role="status">Your entries stay on this device until you share them.</p>
+            <p class="field-note" id="send-status" role="status"></p>
             <textarea class="copy-fallback" id="copy-fallback" aria-label="Answers to copy" readonly hidden></textarea>
             <button class="text-button" type="button" id="edit">← Edit my answers</button>
           </section>
