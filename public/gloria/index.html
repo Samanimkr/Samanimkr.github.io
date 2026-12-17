@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f2dc">
+  <meta name="description" content="An extremely serious application from the Agenix Department of Unexplained Chemistry.">
+  <title>Officially Unofficial Careers | Agenix</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./application.js" defer></script>
+</head>
+<body>
+  <div class="site">
+    <header class="masthead">
+      <a class="wordmark" href="#" aria-label="Agenix, back to top"><span class="brand-spark" aria-hidden="true">✳</span> agenix<span>.</span></a>
+      <button class="file-button" type="button" id="open-file"><span aria-hidden="true">✉</span> Confidential HR file</button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="caps department"><span aria-hidden="true">✳</span> Department of Unexplained Chemistry</p>
+          <h1 id="hero-title">You’ve been <em>headhunted.</em></h1>
+          <p class="hero-description"><span data-candidate>Dear applicant</span>, the founder spent half a phone call trying to recruit you. HR is calling it a fair and competitive process.</p>
+          <a class="button primary" href="#application">Open your application <span aria-hidden="true">↘</span></a>
+        </div>
+
+        <div class="hero-art">
+          <div class="art-grid" aria-hidden="true"></div>
+          <span class="art-star star-top" aria-hidden="true">✦</span>
+          <span class="art-star star-bottom" aria-hidden="true">✷</span>
+          <figure class="polaroid">
+            <button class="polaroid-image" type="button" id="ask-potato" aria-label="Ask Patatina, a smiling potato in a tiny tie, for an HR update">
+              <div class="potato-shadow"></div>
+              <div class="potato">
+                <i class="spot spot-one"></i><i class="spot spot-two"></i><i class="spot spot-three"></i>
+                <i class="eye eye-left"></i><i class="eye eye-right"></i>
+                <i class="blush blush-left"></i><i class="blush blush-right"></i>
+                <i class="smile"></i><i class="tie"></i>
+              </div>
+              <span class="photo-spark sparkle-one" aria-hidden="true">✧</span><span class="photo-spark sparkle-two" aria-hidden="true">✦</span>
+            </button>
+            <figcaption>Patatina, Acting Head of HR</figcaption>
+            <span class="paper-tape" aria-hidden="true"></span>
+          </figure>
+          <div class="stamp" aria-hidden="true"><span>EXTREMELY</span><b>OFFICIAL</b><span>✶ &nbsp; ✶ &nbsp; ✶</span></div>
+          <span class="art-note" id="potato-note" aria-live="polite">She approves all dessert expenditures.</span>
+        </div>
+      </section>
+
+      <div class="form-wrap" id="application">
+        <form id="career-form" class="paper">
+          <div class="paper-header">
+            <div class="paper-brand caps"><span aria-hidden="true">✷</span> Official job application</div>
+            <p class="caps sheet-number" id="sheet-number">Page 1 of 3</p>
+          </div>
+          <ol class="steps" aria-label="Application progress">
+            <li aria-current="step"><span>01</span> The role</li>
+            <li><span>02</span> The interview</li>
+            <li><span>03</span> The badge</li>
+          </ol>
+          <noscript><p>Please enable JavaScript to fill in and share this application.</p></noscript>
+
+          <section class="form-stage" data-stage="0" aria-labelledby="role-title">
+            <h2 id="role-title" tabindex="-1">Pick your position.</h2>
+            <p class="intro">We have four openings and a very short shortlist.</p>
+            <fieldset class="role-grid">
+              <legend class="sr-only">Which role are you applying for?</legend>
+              <label class="role-option chem">
+                <input type="radio" name="role" value="engineer" required>
+                <span class="role-icon" aria-hidden="true">⚗</span>
+                <span><strong>Founding Chemical Engineer</strong><small>Department of Unexplained Chemistry</small></span>
+              </label>
+              <label class="role-option train">
+                <input type="radio" name="role" value="trainer" required>
+                <span class="role-icon" aria-hidden="true">⚡</span>
+                <span><strong>Personal Trainer to the Founder</strong><small>Applicant must tolerate seven-minute rest breaks.</small></span>
+              </label>
+              <label class="role-option italian">
+                <input type="radio" name="role" value="italian" required>
+                <span class="role-icon" aria-hidden="true">☏</span>
+                <span><strong>Head of Italian Communications</strong><small>Strictly professional translations.</small></span>
+              </label>
+              <label class="role-option potato-role">
+                <input type="radio" name="role" value="patatina" required>
+                <span class="role-icon" aria-hidden="true">🥔</span>
+                <span><strong>Personal Patatina to the Founder</strong><small>Probation applies to the founder.</small></span>
+              </label>
+            </fieldset>
+            <p class="role-note" id="role-note" aria-live="polite"></p>
+            <div class="actions">
+              <button class="button primary" type="submit">Continue to interview <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="form-stage" data-stage="1" hidden aria-labelledby="interview-title">
+            <h2 id="interview-title" tabindex="-1">Impress the panel.</h2>
+            <p class="intro">The panel is one man. He was impressed before you opened this.</p>
+            <label for="assessment" class="question-label">Technical assessment</label>
+            <p class="question" id="assessment-question"></p>
+            <textarea name="assessment" id="assessment" rows="4" maxlength="750" required aria-describedby="assessment-question" placeholder="Show your working. Or charm your way through it."></textarea>
+
+            <fieldset class="choice-group">
+              <legend>Salary expectations</legend>
+              <label><input type="radio" name="salary" value="1 weekly matcha" required> 1 weekly matcha</label>
+              <label><input type="radio" name="salary" value="Monthly massage" required> Monthly massage</label>
+              <label><input type="radio" name="salary" value="A percentage of all the food the founder orders" required> A percentage of all the food the founder orders</label>
+              <label><input type="radio" name="salary" value="All of the above. I know my worth." required> All of the above. I know my worth.</label>
+            </fieldset>
+            <p class="field-note" id="salary-note" aria-live="polite"></p>
+            <fieldset class="choice-group availability">
+              <legend>Available for an in-person interview?</legend>
+              <label><input type="radio" name="availability" value="Yes" required> Yes</label>
+              <label><input type="radio" name="availability" value="Yes, just not Brighton" required> Yes, just not Brighton</label>
+            </fieldset>
+            <div class="actions split">
+              <button class="button secondary back" type="button">← Back</button>
+              <button class="button primary" type="submit">Get your staff badge <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="form-stage" data-stage="2" hidden aria-labelledby="badge-title">
+            <h2 id="badge-title" tabindex="-1">Make it official.</h2>
+            <p class="intro">A cute selfie is optional. A potato is already on payroll.</p>
+            <div class="upload-box">
+              <label for="photo" class="question-label">Staff badge photo <span class="optional">optional</span></label>
+              <input type="file" id="photo" accept="image/*" aria-describedby="photo-status">
+              <img id="preview-photo" class="photo-thumbnail" alt="Your selected photo" hidden>
+              <p id="photo-status" class="field-note" role="status">Pick an image from your phone, or keep the potato.</p>
+              <button class="text-button" type="button" id="remove-photo" hidden>Use the potato instead</button>
+            </div>
+            <label class="question-label" for="founder-question">One question for the founder <span class="optional">optional</span></label>
+            <textarea id="founder-question" name="founderQuestion" rows="3" maxlength="400" placeholder="Any final questions about the position, the founder, or the dessert budget?"></textarea>
+            <div class="actions split">
+              <button class="button secondary back" type="button">← Back</button>
+              <button class="button primary" id="make-application" type="submit">Prepare my application <span aria-hidden="true">✦</span></button>
+            </div>
+          </section>
+
+          <section class="form-stage receipt" data-stage="3" hidden aria-labelledby="send-title">
+            <h2 id="send-title" tabindex="-1">HR is suspiciously keen.</h2>
+            <p class="intro">Your application is ready. Send this card back in chat. If the save button doesn’t work, press and hold the image or take a screenshot.</p>
+            <img id="receipt-image" class="receipt-image" hidden alt="Preview of your finished Agenix application card">
+            <div class="actions send-actions">
+              <button class="button primary" type="button" id="share" hidden>Share application <span aria-hidden="true">↗</span></button>
+              <a class="button primary" id="download" download="agenix-application.png" hidden>Save application image <span aria-hidden="true">↓</span></a>
+              <button class="button secondary" type="button" id="copy">Copy answers</button>
+            </div>
+            <p class="field-note" id="send-status" role="status">Your entries stay on this device until you share them.</p>
+            <textarea class="copy-fallback" id="copy-fallback" aria-label="Answers to copy" readonly hidden></textarea>
+            <button class="text-button" type="button" id="edit">← Edit my answers</button>
+          </section>
+        </form>
+
+        <aside class="sidebar" aria-label="Staff badge preview and founder’s memo">
+          <div class="badge-card">
+            <div class="badge-top"><span class="caps"><span aria-hidden="true">✷</span> Agenix staff ID</span><span aria-hidden="true">✳</span></div>
+            <div class="badge-portrait">
+              <span id="placeholder-potato" aria-hidden="true">🥔</span>
+              <img id="badge-image" alt="Your staff badge photo" hidden>
+            </div>
+            <div class="badge-copy">
+              <strong id="badge-name">Guest candidate</strong>
+              <span id="badge-role">Position pending</span>
+            </div>
+          </div>
+          <div class="memo">
+            <div class="caps memo-title">A note from the founder</div>
+            <p>References waived. The founder is already suspiciously keen.</p>
+            <span class="signature" aria-hidden="true">— S.</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer"><span>✳ &nbsp; agenix.</span><span>HR can be bribed with dessert.</span></footer>
+  </div>
+
+  <dialog id="hr-dialog" aria-labelledby="hr-title">
+    <div class="dialog-content">
+      <button id="close-file" type="button" class="close-button" aria-label="Close confidential file">×</button>
+      <p class="caps">Confidential HR file</p>
+      <h2 id="hr-title">We ran the numbers.</h2>
+      <dl>
+        <div><dt>Referred by</dt><dd>The founder. Repeatedly.</dd></div>
+        <div><dt>Candidates shortlisted</dt><dd>One. Awkward for everyone else.</dd></div>
+        <div><dt>Brighton office</dt><dd>Under review by the candidate.</dd></div>
+      </dl>
+      <p class="dialog-note">HR recommends a second interview. HR is a potato.</p>
+    </div>
+  </dialog>
+  <div id="confetti" aria-hidden="true"></div>
+</body>
+</html>
