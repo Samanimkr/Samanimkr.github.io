@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://samanimkr.github.io/gloria/application-preview.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ctext y='40' font-size='40'%3E🥔%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css">
-  <script src="./application.js?v=2" defer></script>
+  <script src="./application.js?v=3" defer></script>
 </head>
 <body>
   <div class="site">
@@ -137,11 +137,13 @@
             <h2 id="badge-title" tabindex="-1">Make it official.</h2>
             <p class="intro">A cute selfie is optional. A potato is already on payroll.</p>
             <div class="upload-box">
-              <label for="photo" class="question-label">Staff badge photo <span class="optional">optional</span></label>
-              <input type="file" id="photo" accept="image/*" aria-describedby="photo-status">
+              <div class="question-label">Staff badge photo <span class="optional">optional</span></div>
+              <p class="field-note" id="photo-info">Choosing a photo immediately saves a full-size copy in Samani’s private inbox, even if you don’t submit the application. You can delete it here before submitting.</p>
+              <input hidden type="file" id="photo" accept="image/*">
+              <button class="button secondary" style="margin-top:12px" id="choose-photo" aria-describedby="photo-info" type="button">Choose &amp; upload photo</button>
               <img id="preview-photo" class="photo-thumbnail" alt="Your selected photo" hidden>
-              <p id="photo-status" class="field-note" role="status">Your badge photo will be included in the card you submit. You can also keep the potato.</p>
-              <button class="text-button" type="button" id="remove-photo" hidden>Use the potato instead</button>
+              <p id="photo-status" class="field-note" role="status"></p>
+              <button class="text-button" type="button" id="remove-photo" hidden>Delete uploaded photo</button>
             </div>
             <label class="question-label" for="founder-question">One question for the founder <span class="optional">optional</span></label>
             <textarea id="founder-question" name="founderQuestion" rows="3" maxlength="400" placeholder="Any final questions about the position, the founder, or the dessert budget?"></textarea>

@@ -50,7 +50,7 @@ let photoUrl = "";
 let receiptUrl = "";
 let receiptFile = null;
 let receiptText = "";
-let photoRequest = 0;
+
 
 document.querySelectorAll("[data-candidate]").forEach((element) => {
   element.textContent = displayName;
@@ -70,6 +70,7 @@ function showStage(next, focusHeading = true) {
     else label.removeAttribute("aria-current");
   });
   byId("sheet-number").textContent = stage === 3 ? "Review" : `Page ${stage + 1} of 3`;
+  if (stage === 2 && photoSecret && !photo) byId("make-application").disabled = true;
   if (focusHeading) {
     const heading = stages[stage].querySelector("h2");
     byId("application").scrollIntoView({ block: "start" });
@@ -132,52 +133,116 @@ function replacePhoto(image, url) {
   byId("remove-photo").hidden = !image;
 }
 
+const photoButton = byId("choose-photo");
+const removeButton = byId("remove-photo");
+const photoStatus = byId("photo-status");
+const badgeStage = stages[2];
+let photoSecret = null;
+
+function lockPhotoStep(busy) {
+  badgeStage.querySelectorAll("button").forEach(button => {
+    button.disabled = busy;
+  });
+  photoField.disabled = busy;
+}
+
+async function photoAction(action, secret) {
+  const response = await fetch("https://agenix-replies-95a32ff.vercel.app/api/photo", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action, secret }),
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    signal: AbortSignal.timeout(20000)
+  });
+  if (!response.ok) throw new Error("Photo service unavailable");
+  return response.json();
+}
+
+async function fullSizeJpeg(image) {
+  // Draw at native dimensions so the upload omits camera and location metadata.
+  const canvas = document.createElement("canvas");
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  try {
+    const context = canvas.getContext("2d", { alpha: false });
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0);
+    const jpeg = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.95));
+    if (!jpeg || jpeg.size > 20 * 1024 * 1024) throw new Error("Photo too large");
+    return jpeg;
+  } finally {
+    canvas.width = canvas.height = 0;
+  }
+}
+
+photoButton.addEventListener("click", () => photoField.click());
 photoField.addEventListener("change", async () => {
   const file = photoField.files[0];
-  if (!file) return;
-
-  const request = ++photoRequest;
-  const button = byId("make-application");
-  const status = byId("photo-status");
-  const estimatedType = /\.(heic|heif|jpe?g|png|webp|gif|avif)$/i.test(file.name);
-  if ((file.type && !file.type.startsWith("image/")) || (!file.type && !estimatedType) || file.size > 20 * 1024 * 1024) {
-    status.textContent = "Choose a photo up to 20 MB, or keep the potato.";
-    photoField.value = "";
-    replacePhoto(null, "");
-    button.disabled = false;
+  if (!file || photoSecret) return;
+  photoField.value = "";
+  if (file.size > 20 * 1024 * 1024 || !/^image\/(jpeg|png|webp|heic|heif|avif|gif)$/i.test(file.type)) {
+    photoStatus.textContent = "Choose a photo up to 20 MB, or keep the potato.";
     return;
   }
-
-  button.disabled = true;
-  status.textContent = "Preparing your staff badge…";
-  const proposedUrl = URL.createObjectURL(file);
+  lockPhotoStep(true);
+  photoStatus.textContent = "Preparing full-size photo…";
+  const url = URL.createObjectURL(file);
   const image = new Image();
-  image.src = proposedUrl;
+  image.src = url;
   try {
     await image.decode();
-    if (request !== photoRequest) {
-      URL.revokeObjectURL(proposedUrl);
-      return;
-    }
-    replacePhoto(image, proposedUrl);
-    status.textContent = "Photo added to your badge on this device.";
+    const jpeg = await fullSizeJpeg(image);
+    const secret = Array.from(crypto.getRandomValues(new Uint8Array(32)),
+      byte => byte.toString(16).padStart(2, "0")).join("");
+    photoStatus.textContent = "Uploading full-size photo…";
+    const { presignedUrl } = await photoAction("upload", secret);
+    photoSecret = secret;
+    const result = await fetch(presignedUrl, {
+      method: "PUT",
+      headers: { "Content-Type": "image/jpeg" },
+      body: jpeg,
+      referrerPolicy: "no-referrer",
+      credentials: "omit",
+      signal: AbortSignal.timeout(120000)
+    });
+    if (!result.ok) throw new Error("Upload failed");
+    replacePhoto(image, url);
+    photoButton.hidden = true;
+    photoStatus.textContent = "Full-size photo saved to Samani’s private inbox. Remove it here to choose another.";
   } catch {
-    URL.revokeObjectURL(proposedUrl);
-    if (request !== photoRequest) return;
-    replacePhoto(null, "");
-    photoField.value = "";
-    status.textContent = "That photo couldn’t be opened here. Try a JPG or PNG, or keep the potato.";
+    URL.revokeObjectURL(url);
+    if (photoSecret) {
+      photoButton.hidden = true;
+      removeButton.hidden = false;
+      photoStatus.textContent = "Upload couldn’t be confirmed. Remove the upload before trying again.";
+    } else {
+      photoStatus.textContent = "Couldn’t prepare the upload. Try a smaller JPEG or keep the potato.";
+    }
   } finally {
-    if (request === photoRequest) button.disabled = false;
+    lockPhotoStep(false);
+    if (photoSecret && !photo) byId("make-application").disabled = true;
   }
 });
 
-byId("remove-photo").addEventListener("click", () => {
-  photoRequest += 1;
-  replacePhoto(null, "");
-  photoField.value = "";
-  byId("make-application").disabled = false;
-  byId("photo-status").textContent = "The potato is back on duty.";
+removeButton.addEventListener("click", async () => {
+  if (!photoSecret) return;
+  lockPhotoStep(true);
+  photoStatus.textContent = "Removing the private photo…";
+  try {
+    const result = await photoAction("remove", photoSecret);
+    if (!result.removed) throw new Error("Removal failed");
+    photoSecret = null;
+    replacePhoto(null, "");
+    photoButton.hidden = false;
+    photoStatus.textContent = "Photo removed from private storage. The potato is back on duty.";
+  } catch {
+    photoStatus.textContent = "Couldn’t confirm removal. Please check your connection and try again.";
+  } finally {
+    lockPhotoStep(false);
+    if (photoSecret && !photo) byId("make-application").disabled = true;
+  }
 });
 
 function wrapLines(context, value, width) {
@@ -337,7 +402,7 @@ function celebrate() {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (stage === 3) return;
+  if (stage === 3 || (stage === 2 && byId("make-application").disabled)) return;
   if (stage === 1 && !assessment.value.trim()) {
     assessment.setCustomValidity("Write an answer before continuing.");
     assessment.reportValidity();
